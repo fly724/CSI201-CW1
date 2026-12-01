@@ -1,0 +1,7 @@
+Command: compose run --rm -T --entrypoint python python -c import sys,platform; print(sys.version); print(platform.platform())
+ Container csi201-cw1-python-run-3f6482f918b6 Creating 
+ Container csi201-cw1-python-run-3f6482f918b6 Created 
+3.12.16 (main, Nov  5 2026, 08:06:14) [GCC 14.2.0]
+Linux-7.0.14-linuxkit-aarch64-with-glibc2.41
+
+Exit code: 0

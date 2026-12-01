@@ -1,0 +1,4 @@
+Command: image inspect csi201-cw1:latest --format {{.Id}} {{json .RepoDigests}}
+sha256:84ecf66014a6dadd3a8c3f0ab80623ca287b1b995fba3b19d716be7ec8cc88d4 ["csi201-cw1@sha256:84ecf66014a6dadd3a8c3f0ab80623ca287b1b995fba3b19d716be7ec8cc88d4"]
+
+Exit code: 0

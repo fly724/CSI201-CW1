@@ -1,0 +1,4 @@
+Compared repository Dockerfile with the Dockerfile supplied for this project.
+Byte-identical: True
+Repository SHA256: e9d3f9b8555901b35ee0a7baee3b1c53ac6617163d89ea5ae42210496ed010b9
+This does not verify a later Learning Mall image announcement.

@@ -29,3 +29,13 @@
 | REQ-06 | 请求调度、队列满只取消一次、写超时、二次取消仍关 socket、双房间停服与 SIGINT | 同上 |
 | REQ-07 | 同一 TCP write 中两次 ANSWER_REQUEST 被分别解码并确定性接受/拒绝 | 同上 |
 | REQ-09 | 仓库课程 Dockerfile 构建的 Python 3.12.16 中实际 SIGINT 与回归 | 同上；最终老师环境版本仍需 M5 比对 |
+
+## M5 补充追踪
+
+| 需求 | 新增验证 | 证据 |
+| --- | --- | --- |
+| REQ-01 | 全字段/边界/重复 ID/额外字段/文件大小；真实进程先验证再绑定 | `unit/test_question_bank.py`、`integration/test_member5.py`；M5 最终回归 |
+| REQ-03、REQ-08 | 三套替换题库经真实服务器传给无本地题库的 CLI | `ReplacementBankCli`；M5 最终回归 |
+| REQ-06、REQ-09 | 无效题库清晰非零退出，Docker 全量运行含双房间与 SIGINT | `Documentation/evidence/member5/06_final_regression.txt` |
+| REQ-10 | 测试策略、分工、复现、失败修复、环境和范围限制 | [M5 交接](member5-handoff.md)、测试 README；最终 PDF 待团队完成 |
+| REQ-11 | 两份开发题库有效；最终报告、视频及 ZIP 尚待整组验收 | `test_distributed_banks`；发布检查清单 |
