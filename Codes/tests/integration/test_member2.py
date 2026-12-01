@@ -95,7 +95,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
     async def test_ten_clients_duplicate_logout_reuse(self):
         clients = [await self.connect() for _ in range(10)]
         async def login(sock, uid):
-            return await self.call(sock, request("LOGIN", user_id=uid, name="玩家"))
+            return await self.call(sock, request("LOGIN", user_id=uid, name="玩家" + uid))
         same = await asyncio.gather(*(login(sock, "shared") for sock in clients))
         winner, = [i for i, r in enumerate(same) if r["type"] == "LOGIN_RESPONSE"]
         for i, reply in enumerate(same):
@@ -105,6 +105,17 @@ class Transport(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.server.users), 10)
         await self.call(clients[winner], request("LOGOUT", same[winner]["session_id"]))
         self.assertEqual((await login(await self.connect(), "shared"))["type"], "LOGIN_RESPONSE")
+
+    async def test_duplicate_name_rejected_then_reusable_after_logout(self):
+        first, second = await self.connect(), await self.connect()
+        login = await self.call(first, request("LOGIN", user_id="first", name="Alice"))
+        duplicate = await self.call(second, request("LOGIN", user_id="second", name="Alice"))
+        self.assertEqual(duplicate["payload"]["code"], "DUPLICATE_NAME")
+        self.assertEqual((await self.call(first, request("LIST_QUIZZES", login["session_id"])))["type"],
+                         "LIST_QUIZZES_RESPONSE")
+        await self.call(first, request("LOGOUT", login["session_id"]))
+        retry = await self.call(second, request("LOGIN", user_id="second", name="Alice"))
+        self.assertEqual(retry["type"], "LOGIN_RESPONSE")
 
     async def test_fragmentation_coalescing_and_public_catalog(self):
         sock = await self.connect()

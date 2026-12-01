@@ -25,7 +25,7 @@ python3 -m unittest discover -s tests/integration -p test_member2.py -v
 {"version":1,"type":"LOGIN_REQUEST","request_id":"r1","event_id":null,"session_id":null,"payload":{"user_id":"001","name":"Alice"}}
 ```
 
-成功响应使用 LOGIN_RESPONSE，原样返回 request_id，顶层和 payload 均包含同一个新 session_id；payload 包含 success=true、user_id 和 name，以兼容 M1 客户端。所有 response 显式包含 event_id=null，所有 event 显式包含 request_id=null。保存 token，后续请求在同一连接上回传。ID 区分大小写，允许重名；请求编号最多 64 字符；ID、显示名均接受 1–128 个可打印字符且不能全空白。重复活动 ID 返回 DUPLICATE_USER，原连接保留，新连接可换 ID 重试。连接关闭后重登获得新的 token。
+成功响应使用 LOGIN_RESPONSE，原样返回 request_id，顶层和 payload 均包含同一个新 session_id；payload 包含 success=true、user_id 和 name，以兼容 M1 客户端。所有 response 显式包含 event_id=null，所有 event 显式包含 request_id=null。保存 token，后续请求在同一连接上回传。ID 和显示名区分大小写，当前实现拒绝重复活跃显示名（DUPLICATE_NAME）；请求编号最多 64 字符；ID、显示名均接受 1–128 个可打印字符且不能全空白。重复活动 ID 返回 DUPLICATE_USER，重复活动显示名返回 DUPLICATE_NAME；原连接保留，新连接可更换身份重试。连接关闭后重登获得新的 token。
 
 | CLI 操作 | 请求类型 | payload |
 |---|---|---|

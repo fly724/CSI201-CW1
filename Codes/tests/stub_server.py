@@ -9,7 +9,7 @@ Member 1's responsibility with a ``NOT_IMPLEMENTED`` error, so that a client
 defect can never be mistaken for a server defect while the team is assembling
 the real system.
 
-    python3 tools/stub_server.py --port 5000
+    python3 tests/stub_server.py --port 5000
 
 The port is printed as ``STUB_READY <port>`` once the listening socket is
 bound (use ``--port 0`` for an ephemeral port in tests).

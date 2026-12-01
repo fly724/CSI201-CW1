@@ -2,7 +2,7 @@
 
 Every test here is independent of the team server: the rendering tests call
 ``QuizClient._handle_message`` directly with envelopes produced by the protocol
-module, and the end-to-end tests talk to ``tools/stub_server.py`` - the reference
+module, and the end-to-end tests talk to ``tests/stub_server.py`` - the reference
 peer that owns no quiz logic and exists only to exercise framing and
 request/response correlation on the client side.
 """

@@ -101,6 +101,8 @@ class Server:
                 raise RequestError("INVALID_IDENTITY")
             if uid in self.users:
                 raise RequestError("DUPLICATE_USER")
+            if any(active.session.name == name for active in self.users.values()):
+                raise RequestError("DUPLICATE_NAME")
             peer.session = Session(uid, name, uuid4().hex)
             self.users[uid] = peer
             return {"success": True, "session_id": peer.session.session_id,
