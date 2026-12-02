@@ -5,7 +5,7 @@ A command-line quiz tournament using Python 3.12, the Python standard library, a
 ## Requirements and environment
 
 - Use Python 3.12 and its standard library in the examiner-provided Docker environment. No third-party packages or installation step are required.
-- Use a basic terminal for the server and for each client. The examples below assume all processes run in the same container and that their working directory is `Codes`.
+- Use a separate basic terminal for the server and for each client, with `Codes` as the working directory.
 - The server alone reads the question bank. Select an available port and a host address reachable by clients.
 
 ## Starting the server and clients
@@ -17,25 +17,11 @@ python3 server.py --host <server_IP> --port <port> --questions <json_path>
 python3 client.py --server <server_IP> --port <port> --id <user_id> --name <display_name>
 ```
 
-From `Codes`, start the server in one terminal:
+Replace each angle-bracketed placeholder with the required value before running the command; do not type the brackets. The IP address and port are supplied at launch and are not fixed by the application. For `--host`, use an address that the server can bind. For `--server`, use the server address reachable by the client. Choose an available TCP port in the range 1-65535 and pass the same port to the server and its clients.
 
-```bash
-python3 server.py --host 127.0.0.1 --port 5000 --questions questions.json
-```
+Start the server in one terminal. It prints `SERVER_READY` after validating the entire question bank and opening the listening socket. An invalid bank produces a diagnostic and a non-zero exit without listening.
 
-The server prints `SERVER_READY` after validating the entire question bank and opening the listening socket. An invalid bank produces a diagnostic and a non-zero exit without listening. Port `5000` is an example; select an available port.
-
-From `Codes` in separate terminals, start two clients:
-
-```bash
-python3 client.py --server 127.0.0.1 --port 5000 --id user01 --name Alice
-```
-
-```bash
-python3 client.py --server 127.0.0.1 --port 5000 --id user02 --name Bob
-```
-
-Both the user ID and display name must be unique among active users. These examples use loopback because the processes share a container; for another deployment, supply the server address reachable by the clients.
+After `SERVER_READY`, run the client command in a separate terminal for each player. Supply a distinct `<user_id>` and `<display_name>` for each active user. At least two players are required to start a quiz.
 
 The `--questions` argument selects the server's bank. `questions.json` contains two quizzes with five questions each; `questions_50.json` contains five quizzes with ten questions each. A valid `questions.json` must still be included in the submission. Only the server reads the selected file; clients receive public quiz information and questions over the network.
 
@@ -60,12 +46,12 @@ The `--questions` argument selects the server's bank. `questions.json` contains 
 
 A single letter `A`, `B`, `C` or `D` can also be entered while a question is open.
 
-### Example game
+### Game workflow
 
-1. Alice runs `/quizzes`, then `/create network-basics` when using `questions.json`.
-2. Bob runs `/rooms`, then `/join <room_code>` using the code returned to Alice.
-3. Both players run `/ready`. Alice, as host, runs `/start`.
-4. Each player answers each question, for example with `/answer B`. Questions close when all active players have answered or the time limit expires.
+1. The host runs `/quizzes`, selects a returned quiz ID, and runs `/create <quiz_id>`.
+2. Other players run `/rooms`, then `/join <room_code>` using the created room's code.
+3. All players run `/ready`. The host runs `/start`.
+4. Each player submits `/answer <A|B|C|D>`, replacing the placeholder with one option letter. Questions close when all active players have answered or the time limit expires.
 5. Review question results and the final leaderboard; use `/score`, `/leave` or `/quit` as needed.
 
 The quiz IDs in `questions.json` are `network-basics` and `tcp-python`. When using another bank, run `/quizzes` to discover its IDs. A finished room can be replayed by its remaining players after they ready themselves again.
