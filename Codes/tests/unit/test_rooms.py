@@ -131,9 +131,15 @@ class RoomTests(unittest.TestCase):
 
     def test_room_capacity(self):
         code = self.create()
-        for n in range(11):
+        for n in range(10):
             self.call(Session(f"u{n}", f"U{n}", f"s{n}"), "JOIN_ROOM", room_code=code)
+        last_player = Session("u10", "U10", "s10")
+        self.assertEqual(self.call(self.charlie, "LIST_ROOMS")["rooms"][0]["room_code"], code)
+        self.call(last_player, "JOIN_ROOM", room_code=code)
+        self.assertEqual(self.call(self.charlie, "LIST_ROOMS")["rooms"], [])
         self.assert_error("ROOM_FULL", self.bob, "JOIN_ROOM", room_code=code)
+        self.call(last_player, "LEAVE_ROOM")
+        self.assertEqual(self.call(self.charlie, "LIST_ROOMS")["rooms"][0]["room_code"], code)
 
     def test_room_commands_require_membership(self):
         for kind in ("PLAYER_LIST", "READY", "START_QUIZ", "ANSWER", "LEADERBOARD", "LEAVE_ROOM"):

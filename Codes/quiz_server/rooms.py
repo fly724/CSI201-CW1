@@ -144,7 +144,8 @@ class RoomService:
              "player_count": len(room.players), "max_players": MAX_PLAYERS,
              "state": room.state,
              "players": [p.session.name for p in room.players.values()]}
-            for room in self.rooms.values() if room.state == "LOBBY"
+            for room in self.rooms.values()
+            if room.state == "LOBBY" and len(room.players) < MAX_PLAYERS
         ]}
 
     def _players(self, session, payload):
